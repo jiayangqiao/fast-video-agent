@@ -1,0 +1,61 @@
+# fast-video-agent 的通用基础镜像。
+#
+# 参考 TelSale/BaseDockerfilePy3d10 的职责保留时区、系统依赖、非 root
+# 运行用户和数据卷设置；本项目不依赖企业私有源、infra-framework 或
+# PortAudio，因此使用公开的 Python 3.11 slim 镜像和项目自己的 uv.lock。
+FROM python:3.11-slim-bookworm
+
+ENV TZ=Asia/Shanghai \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+ARG UV_VERSION=0.10.0
+
+# build-essential 为 Python 包构建保留；curl 用于健康检查。
+# 不安装音频开发库：视频和音频能力由外部媒体网关提供。
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        build-essential \
+    && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# 使用 uv 锁文件安装项目及其生产依赖，默认不安装可选 Gradio。
+# 构建 UI 镜像时传入 `--build-arg INSTALL_GRADIO=true`。
+RUN python -m pip install --no-cache-dir "uv==${UV_VERSION}"
+COPY pyproject.toml uv.lock README.md ./
+COPY src ./src
+ARG INSTALL_GRADIO=false
+RUN if [ "${INSTALL_GRADIO}" = "true" ]; then \
+        uv sync --frozen --no-dev --extra gradio; \
+    else \
+        uv sync --frozen --no-dev; \
+    fi
+
+# 服务默认使用 demo 模式；real 模式通过运行时环境变量显式配置。
+ENV PATH="/app/.venv/bin:${PATH}" \
+    FVA_MODE=demo \
+    FVA_HOST=0.0.0.0 \
+    FVA_PORT=8015 \
+    FVA_RUNTIME_DIR=/data \
+    FVA_DATABASE_URL=sqlite+aiosqlite:////data/agent.sqlite3
+
+RUN useradd --uid 10001 --create-home --shell /usr/sbin/nologin agent && \
+    mkdir -p /data && \
+    chown -R agent:agent /app /data
+
+USER agent
+VOLUME ["/data"]
+EXPOSE 8015
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD curl --fail --silent http://127.0.0.1:8015/health || exit 1
+
+CMD ["fast-video-agent"]

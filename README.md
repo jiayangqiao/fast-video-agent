@@ -232,11 +232,17 @@ FVA_GRADIO_ENABLED=true uv run --extra gradio fast-video-agent
 Gradio 仅用于通用模块示例，独立数字人口播页面不在首版范围内。默认安装和服务启动不导入 Gradio。
 
 ```bash
-docker build -t fast-video-agent .
+docker build -f BaseDockerfile -t fast-video-agent .
 docker run --rm -p 8015:8015 -v fast-video-data:/data fast-video-agent
 ```
 
-容器以普通用户和单 worker 运行，`/data` 用于持久化。真实模式通过运行时环境注入配置；`.env`、`.configs`、数据库、缓存与日志均排除于构建上下文。
+`BaseDockerfile` 参考 TelSale 的基础 Dockerfile，使用 Python 3.11、公开依赖和 `uv.lock` 安装生产依赖；不包含企业私有源、`infra-framework` 或与本项目无关的音频开发库。容器以普通用户和单 worker 运行，`/data` 用于持久化。真实模式通过运行时环境注入配置；`.env`、`.configs`、数据库、缓存与日志均排除于构建上下文。仓库中的 `Dockerfile` 仍可作为等价的 Python 3.12 构建入口。
+
+需要把可选 Gradio 一起装入镜像时使用：
+
+```bash
+docker build -f BaseDockerfile --build-arg INSTALL_GRADIO=true -t fast-video-agent:gradio .
+```
 
 ## 验证与实现边界
 

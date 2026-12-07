@@ -51,7 +51,7 @@
 
 - **真实模型与媒体供应商未联调。** 模型和 AIGC Gateway 的协议使用 `httpx.MockTransport` 验证；本地演示不会生成可播放视频，也不能作为供应商可用性或生成质量的证据。
 - **真实数字人口型链路尚需供应商兼容的存储适配器。** 已验证镜像及提交契约，未接入企业 BlobStore/CDN。
-- **Docker 容器未构建或运行。** 本机有 Docker 命令，但 Docker daemon socket 不可用；Dockerfile 已提供，需在启动 Docker 的环境中验证。
+- **Docker 容器未构建或运行。** 本机有 Docker 命令，但 Docker daemon socket 不可用；`BaseDockerfile` 和 `Dockerfile` 均已提供，需在启动 Docker 的环境中验证。
 - 当前测试环境为 Python 3.11.11；没有把 Python 3.12+、其他操作系统、多主机部署或生产负载测试视为已验证结果。SQLite 默认按单主动 worker 使用。
 
 功能边界与迁移方式见 [迁移说明](migration.md)，配置和启动方式见 [README](../README.md)。
