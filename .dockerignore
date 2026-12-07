@@ -1,0 +1,16 @@
+.venv
+.git
+.configs
+.env
+.env.*
+!.env.example
+.runtime
+__pycache__
+.pytest_cache
+.ruff_cache
+dist
+build
+*.sqlite*
+*.db
+*.log
+

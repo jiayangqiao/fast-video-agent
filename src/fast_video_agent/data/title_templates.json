@@ -1,0 +1,35 @@
+{
+    "0": {
+        "id": "1922",
+        "design_ai_template_items": [
+            {
+                "item_id": "mj8k082hl3gmp",
+                "item_name": "标题",
+                "item_type": 2,
+                "item_value": "标题占位展示\n"
+            }
+        ]
+    },
+    "1": {
+        "id": "1929",
+        "design_ai_template_items": [
+            {
+                "item_id": "mjb5095svo0rb",
+                "item_name": "mjb5095svo0rb",
+                "item_type": 2,
+                "item_value": "标题占位展示"
+            }
+        ]
+    },
+    "2": {
+        "id": "1930",
+        "design_ai_template_items": [
+            {
+                "item_id": "mjb5095svo0rb",
+                "item_name": "mjb5095svo0rb",
+                "item_type": 2,
+                "item_value": "标题占位展示"
+            }
+        ]
+    }
+}

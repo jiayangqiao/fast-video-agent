@@ -1,0 +1,23 @@
+[
+  {
+    "videoUrl": "https://example.invalid/demo/source.mp4",
+    "productionStrategy": {
+      "script_strategy": {
+        "script_suggestion": "制作清晰简洁的商品介绍"
+      },
+      "tts_strategy": {
+        "tts_suggestion": "普通话，女声，自然流畅"
+      }
+    },
+    "videoResult": {
+      "scenes": [
+        {
+          "scene_index": 0,
+          "duration": 5,
+          "url": "https://example.invalid/demo/source.mp4",
+          "speech_transcription": "欢迎了解我们的产品"
+        }
+      ]
+    }
+  }
+]
