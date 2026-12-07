@@ -1,17 +1,18 @@
 # 验证记录
 
-验证日期：2026-12-07。环境：macOS arm64，Python 3.11.11。本记录区分本地功能、协议契约和真实供应商联调。
+验证日期：2026-12-07。环境：macOS arm64，Python 3.11.11。本记录已在源码平铺到 `src/`、Python 导入改为 `src.*` 后重新验证，区分本地功能、协议契约和真实供应商联调。
 
 ## 自动化检查
 
 | 检查 | 结果 |
 |---|---|
-| `pytest -q` | **100 passed in 22.94s**，无跳过用例 |
+| `pytest -q` | **100 passed in 32.81s**，无跳过用例 |
 | `ruff check .` | **All checks passed!** |
 | `uv build --offline` | 成功生成 wheel 和源码包 |
 | `uv sync --frozen --extra gradio --offline` | 锁文件安装通过；Gradio 6.33.0 |
 | wheel 资源检查 | 工具目录 23 个文件、Skill 22 个文件、Prompt 3 个文件、data 10 个文件 |
 | wheel 内容检查 | 未包含 `.env`、`.configs` 或 `__pycache__` |
+| 目录与入口检查 | 源码和 wheel 均直接包含 `src/` 包；生命周期示例、`main.py` 和批量 CLI 入口正常 |
 
 测试由以下文件覆盖，可使用 `uv run pytest tests/文件名.py -q` 单独执行：
 
@@ -30,9 +31,9 @@
 
 ## 独立安装与实际 HTTP 服务
 
-在源码目录以外创建临时虚拟环境，仅安装构建出的 `fast_video_agent-0.1.0-py3-none-any.whl` 及其默认依赖。验证进程使用 Python 隔离模式，清除 `PYTHONPATH`、开发虚拟环境和 `FVA_*` 环境配置，确认导入位置位于新环境的 `site-packages`，且没有安装 Gradio。
+在源码目录以外创建临时虚拟环境，仅安装构建出的 `fast_video_agent-0.1.0-py3-none-any.whl` 及其默认依赖。分发包名称保持不变，wheel 内的 Python 包为 `src/`。验证进程使用 Python 隔离模式，清除 `PYTHONPATH`、开发虚拟环境和 `FVA_*` 环境配置，确认 `src` 导入位置位于新环境的 `site-packages`，旧 `fast_video_agent` 包不可导入，且没有安装 Gradio。
 
-首次尝试离线安装因本机依赖缓存不完整失败；随后通过公开 PyPI 安装成功。安装完成后的演示流程无需内网、模型凭据或媒体服务。
+初次交付时通过公开 PyPI 安装依赖；本次目录调整后的独立验证使用已有依赖缓存，离线安装成功。安装完成后的演示流程无需内网、模型凭据或媒体服务。
 
 使用安装后的 `fast-video-agent` 命令启动实际 Uvicorn 子进程，以随机本地端口和临时 SQLite 数据库完成以下验证：
 

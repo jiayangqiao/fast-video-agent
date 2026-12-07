@@ -4,12 +4,12 @@ import httpx
 import pytest
 from pydantic import BaseModel
 
-from fast_video_agent.base.app import ChatApplication
-from fast_video_agent.base.front import FrontInterface
-from fast_video_agent.base.http import HttpInterface
-from fast_video_agent.base.http_backend import HttpBackendInterface
-from fast_video_agent.base.log import RequestLogger
-from fast_video_agent.base.reply import ReplyModule
+from src.base.app import ChatApplication
+from src.base.front import FrontInterface
+from src.base.http import HttpInterface
+from src.base.http_backend import HttpBackendInterface
+from src.base.log import RequestLogger
+from src.base.reply import ReplyModule
 
 
 class ChatRequest(BaseModel):
@@ -89,9 +89,9 @@ async def test_delayed_interface_enqueues_real_handler():
 
 @pytest.mark.asyncio
 async def test_delayed_interface_with_sqlite_scheduler(tmp_path):
-    from fast_video_agent.base.services.repository import Repository
-    from fast_video_agent.base.services.scheduler import DurableScheduler
-    from fast_video_agent.base.services.session_lock import DatabaseLease
+    from src.base.services.repository import Repository
+    from src.base.services.scheduler import DurableScheduler
+    from src.base.services.session_lock import DatabaseLease
 
     repository = Repository(f"sqlite+aiosqlite:///{tmp_path / 'jobs.db'}")
     await repository.initialize()
@@ -186,8 +186,8 @@ async def test_installed_gradio_mounts_and_serves_ui(monkeypatch):
 async def test_root_application_gradio_lifespan_and_global_auth(tmp_path, monkeypatch):
     pytest.importorskip("gradio")
     monkeypatch.setenv("GRADIO_ANALYTICS_ENABLED", "False")
-    from fast_video_agent.application import create_app
-    from fast_video_agent.config import Settings
+    from src.application import create_app
+    from src.config import Settings
 
     settings = Settings(database_url=f"sqlite+aiosqlite:///{tmp_path / 'ui.db'}",
                         runtime_dir=tmp_path, worker_enabled=False, gradio_enabled=True,

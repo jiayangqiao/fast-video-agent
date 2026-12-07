@@ -4,10 +4,10 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from fast_video_agent.base.types.tool import PreparedOperation, ToolContext
-from fast_video_agent.tools import get_tools
-from fast_video_agent.tools.add_subtitles import infer_bottom_margin, split_scripts
-from fast_video_agent.tools.gen_title_sticker import GenTitleStickerTool
+from src.base.types.tool import PreparedOperation, ToolContext
+from src.tools import get_tools
+from src.tools.add_subtitles import infer_bottom_margin, split_scripts
+from src.tools.gen_title_sticker import GenTitleStickerTool
 
 VIDEO = "https://example.test/a.mp4"
 AUDIO = "https://example.test/a.wav"
@@ -73,7 +73,7 @@ async def test_all_original_tools_are_executable_and_have_packaged_skills(name, 
     assert len(tools) == 20
     tool = tools[name]
     assert tool.schema()["function"]["name"] == name
-    assert (Path(__file__).parents[1] / "src/fast_video_agent" / tool.skill_path).is_file()
+    assert (Path(__file__).parents[1] / "src" / tool.skill_path).is_file()
     context = ToolContext(session_id="test-session", inputs={"biz": "test", "channel": "test"})
     if tool.is_async:
         operations = await tool.prepare(arguments, context)

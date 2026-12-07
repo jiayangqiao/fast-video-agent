@@ -73,7 +73,7 @@ fast-video-agent/
 ├── examples/                    可运行示例和批量用例
 ├── docs/                        开发、接口与迁移说明
 ├── tests/                       单元、契约和集成测试
-└── src/fast_video_agent/
+└── src/                         Python 包与源码入口
     ├── application.py           FastAPI 装配
     ├── run_agent.py             AgentService 门面
     ├── agents/                  V1/V2/V3 和演示模型
@@ -96,7 +96,7 @@ fast-video-agent/
         └── constants/ / controllers/
 ```
 
-业务扩展主要修改 `agents/`、`tools/`、`skills/`、`prompts/`、`data/`；`base/` 是框架实现。包的导入名称为 `fast_video_agent`，不依赖两个参考项目的源码或环境。
+源码直接放在 `src/`，业务扩展主要修改 `src/agents/`、`src/tools/`、`src/skills/`、`src/prompts/`、`src/data/`；`src/base/` 是框架实现。Python 导入使用 `src.*`，分发包和命令名称为 `fast-video-agent`，不依赖两个参考项目的源码或环境。
 
 ## TelSale 模块开发能力
 
@@ -115,8 +115,8 @@ request_preprocess
 应用继承 `ChatApplication`，在 `initialize()` 注册模块。每次推理创建独立 Store，通过 ContextVar 隔离请求；应用实例不持有可串扰的请求级状态。支持模块级模型覆盖、阶段白名单/黑名单、同轮并发、多轮串行、同步或异步 hook。
 
 ```python
-from fast_video_agent.base.app import ChatApplication
-from fast_video_agent.base.reply import ReplyModule
+from src.base.app import ChatApplication
+from src.base.reply import ReplyModule
 
 class MyApplication(ChatApplication):
     def initialize(self):

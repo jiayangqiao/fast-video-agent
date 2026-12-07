@@ -1,9 +1,9 @@
 import pytest
 
-from fast_video_agent.agents.demo import VideoDemoModel
-from fast_video_agent.base.services.media_gateway import DemoMediaGateway
-from fast_video_agent.base.types.runtime import RuntimeValidationError
-from fast_video_agent.run_agent import AgentService
+from src.agents.demo import VideoDemoModel
+from src.base.services.media_gateway import DemoMediaGateway
+from src.base.types.runtime import RuntimeValidationError
+from src.run_agent import AgentService
 
 
 def runtime(tmp_path):

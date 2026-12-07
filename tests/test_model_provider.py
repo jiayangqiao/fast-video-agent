@@ -3,13 +3,13 @@ import json
 import httpx
 import pytest
 
-from fast_video_agent.base.services.model_provider import (
+from src.base.services.model_provider import (
     DemoModel,
     ModelConfigurationError,
     ModelProviderError,
     OpenAICompatibleModel,
 )
-from fast_video_agent.base.types.model import ModelResponse
+from src.base.types.model import ModelResponse
 
 
 def sse(data):

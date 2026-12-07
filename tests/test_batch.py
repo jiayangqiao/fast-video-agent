@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from fast_video_agent.utils.batch import run_batch
+from src.utils.batch import run_batch
 
 
 async def test_batch_filter_limit_and_failure_report():

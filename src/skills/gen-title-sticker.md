@@ -33,7 +33,7 @@ applicable_agents: [Orchestrator]
 
 ## 内部逻辑（调用方无需自行处理）
 
-- 工具会从 `src/fast_video_agent/data/title_templates.json` 中**随机**选择一个模版。
+- 工具会从 `src/data/title_templates.json` 中**随机**选择一个模版。
 - 标题固定填入模版的标题文字位（`design_ai_template_items` 第 0 个元素的 `item_value`）：
   - `item_value` 为字符串 → 直接整体替换；
   - `item_value` 为对象（expression 形态）→ 仅替换其 `payload` 字段。

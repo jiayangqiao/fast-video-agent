@@ -4,9 +4,9 @@
 
 | 原实现 | Python 实现 |
 |---|---|
-| NestJS Module、Provider | `application.create_app` 显式装配；可注入 model/gateway/tools/service |
-| `run-agent.ts` | `run_agent.AgentService` |
-| Agent 手写循环 | `base/services/runtime.py`，`asyncio` 循环 |
+| NestJS Module、Provider | `src.application.create_app` 显式装配；可注入 model/gateway/tools/service |
+| `run-agent.ts` | `src.run_agent.AgentService` |
+| Agent 手写循环 | `src/base/services/runtime.py`，`asyncio` 循环 |
 | ToolSync/ToolAsync、Zod | Python 工具基类与 Pydantic 模型 |
 | TypeORM 四实体 | SQLAlchemy session/video task/asset/async task 实体及恢复辅助表 |
 | Redis Checkpoint/SSE | SQLite 版本化 Checkpoint 与有界事件历史 |
@@ -15,7 +15,7 @@
 | AIGC Gateway gRPC | 已有 HTTP 协议的可替换适配器 |
 | Skill/Prompt/素材 | 随 Python wheel 打包的包内资源 |
 
-Python 保留任务提交/查询路径、外部工具名称和关键业务输入字段。新增 HTTP 会话入口实际消费用户输入，不复刻 TS 代码中被注释的事件逻辑和固定 `demo_inputs` 调试入口。原目录说明中的 LangGraph、Remix/Compiler 与当前代码不一致，因此没有引入这些未使用模块。
+原 `magic-video-agent/src/magic-video-agent/` 下的业务与框架目录直接对应新项目的 `src/`，Python 导入使用 `src.*`；分发包和命令名称为 `fast-video-agent`。Python 保留任务提交/查询路径、外部工具名称和关键业务输入字段。新增 HTTP 会话入口实际消费用户输入，不复刻 TS 代码中被注释的事件逻辑和固定 `demo_inputs` 调试入口。原目录说明中的 LangGraph、Remix/Compiler 与当前代码不一致，因此没有引入这些未使用模块。
 
 视频输入沿用现有业务语义：`clip_label=3` 作为混剪分镜，`clip_label=1/2` 的转写用于参考文案；V2/V3 缺省三段结构，清空暂未启用的贴纸建议与个性化额外信息。V1/V2/V3 使用原编排 Prompt，媒体副作用通过明确工具执行，不能由模型宣称已完成。
 

@@ -1,13 +1,13 @@
 """Run with: python examples/lifecycle.py. No credentials or external services."""
 import asyncio
 
-from fast_video_agent.base.app import ChatApplication
-from fast_video_agent.base.evaluate import EvaluateModule
-from fast_video_agent.base.http import HttpInterface
-from fast_video_agent.base.query import QueryModule
-from fast_video_agent.base.reply import ReplyModule
-from fast_video_agent.base.services.model_provider import DemoModel
-from fast_video_agent.base.think import ThinkModule
+from src.base.app import ChatApplication
+from src.base.evaluate import EvaluateModule
+from src.base.http import HttpInterface
+from src.base.query import QueryModule
+from src.base.reply import ReplyModule
+from src.base.services.model_provider import DemoModel
+from src.base.think import ThinkModule
 
 
 class VideoBriefApplication(ChatApplication):

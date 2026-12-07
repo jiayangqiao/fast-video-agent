@@ -4,14 +4,14 @@ import json
 import httpx
 import pytest
 
-from fast_video_agent.base.services.artifact_storage import LocalArtifactStorage, StoredArtifact
-from fast_video_agent.base.services.media_gateway import (
+from src.base.services.artifact_storage import LocalArtifactStorage, StoredArtifact
+from src.base.services.media_gateway import (
     DemoMediaGateway,
     HttpMediaGateway,
     MediaGatewayError,
     SubmissionUncertainError,
 )
-from fast_video_agent.base.types.tool import PreparedOperation
+from src.base.types.tool import PreparedOperation
 
 
 async def test_http_submit_query_encoding_and_transient_secret_injection():

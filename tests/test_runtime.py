@@ -6,17 +6,17 @@ import pytest
 from pydantic import Field
 from sqlalchemy import select
 
-from fast_video_agent.agents.demo import VideoDemoModel
-from fast_video_agent.base.agent import Agent
-from fast_video_agent.base.entities import AsyncTask, Operation, VideoTask
-from fast_video_agent.base.services.execution_guard import validate_lineage, validate_review
-from fast_video_agent.base.services.media_gateway import DemoMediaGateway
-from fast_video_agent.base.tool_async import ToolAsync
-from fast_video_agent.base.tool_sync import ToolSync
-from fast_video_agent.base.types.model import ModelResponse, ToolCall
-from fast_video_agent.base.types.runtime import RuntimeBusy, RuntimeValidationError
-from fast_video_agent.base.types.tool import MediaTaskResult, PreparedOperation, ToolInput
-from fast_video_agent.run_agent import AgentService
+from src.agents.demo import VideoDemoModel
+from src.base.agent import Agent
+from src.base.entities import AsyncTask, Operation, VideoTask
+from src.base.services.execution_guard import validate_lineage, validate_review
+from src.base.services.media_gateway import DemoMediaGateway
+from src.base.tool_async import ToolAsync
+from src.base.tool_sync import ToolSync
+from src.base.types.model import ModelResponse, ToolCall
+from src.base.types.runtime import RuntimeBusy, RuntimeValidationError
+from src.base.types.tool import MediaTaskResult, PreparedOperation, ToolInput
+from src.run_agent import AgentService
 
 
 def service(tmp_path, **kwargs):
@@ -672,7 +672,7 @@ async def test_v3_video_info_is_replaced_with_trusted_summary(tmp_path):
 
 
 def test_video_completion_requires_tts_in_final_video_lineage():
-    from fast_video_agent.agents import OrchestratorAgentV2
+    from src.agents import OrchestratorAgentV2
 
     assets = [
         {

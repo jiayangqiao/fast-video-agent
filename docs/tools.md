@@ -1,6 +1,6 @@
 # 视频工具与真实服务接入
 
-`fast_video_agent.tools.get_tools()` 注册原项目的 20 个外部工具名。`tools/` 保持一工具一文件；`skills/`、`data/`、`assets/` 与原业务目录对应。文件名可以是 Python 风格，模型调用名称保持原值，例如 `start_end_to_video.py` 对外仍为 `image_2_video`。
+源码直接放在 `src/`，Python 导入使用 `src.*`。`src.tools.get_tools()` 注册原项目的 20 个外部工具名。`src/tools/` 保持一工具一文件；`src/skills/`、`src/data/`、`src/assets/` 与原业务目录对应。文件名可以是 Python 风格，模型调用名称保持原值，例如 `start_end_to_video.py` 对外仍为 `image_2_video`。
 
 `ToolSync.execute()` 返回结果；`ToolAsync.prepare()` 只生成 `PreparedOperation`，不创建供应商任务。运行时先保存操作、资产、异步任务与 Checkpoint，再调用 `MediaGateway.submit()`，后续使用原任务 ID 轮询。创建自己的工具时应遵守同样边界，避免在 `prepare()` 中执行收费生成。
 

@@ -2,15 +2,15 @@ import asyncio
 
 import pytest
 
-from fast_video_agent.base.app import ChatApplication
-from fast_video_agent.base.evaluate import EvaluateModule
-from fast_video_agent.base.module import PromptModule
-from fast_video_agent.base.private import PrivateModel
-from fast_video_agent.base.query import QueryModule
-from fast_video_agent.base.reply import ReplyModule
-from fast_video_agent.base.services.model_provider import DemoModel
-from fast_video_agent.base.store import current_context
-from fast_video_agent.base.think import ThinkModule
+from src.base.app import ChatApplication
+from src.base.evaluate import EvaluateModule
+from src.base.module import PromptModule
+from src.base.private import PrivateModel
+from src.base.query import QueryModule
+from src.base.reply import ReplyModule
+from src.base.services.model_provider import DemoModel
+from src.base.store import current_context
+from src.base.think import ThinkModule
 
 
 class LifecycleApp(ChatApplication):

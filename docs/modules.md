@@ -1,6 +1,6 @@
 # 模块应用开发
 
-Fast Video Agent 将视频 Agent 运行时与通用对话应用分开。视频工具继续放在 `tools/`，Agent 继续放在 `agents/`；本文介绍 `base/` 中参考 TelSale README 重写的模块开发能力。应用可直接在 Python 中调用，也可以通过 FastAPI 或可选 Gradio 访问。
+Fast Video Agent 的源码直接放在 `src/`，Python 导入使用 `src.*`。视频工具放在 `src/tools/`，Agent 放在 `src/agents/`；本文介绍 `src/base/` 中参考 TelSale README 重写的模块开发能力。应用可直接在 Python 中调用，也可以通过 FastAPI 或可选 Gradio 访问。
 
 框架不导入 TelSale，不依赖企业网络、Kess、Elasticsearch 或 LangChain。默认模型 `DemoModel` 输出带有“本地演示”标识的确定性内容；真实模型通过 `OpenAICompatibleModel` 接入。
 
@@ -9,9 +9,9 @@ Fast Video Agent 将视频 Agent 运行时与通用对话应用分开。视频�
 ```python
 import asyncio
 
-from fast_video_agent.base.app import ChatApplication
-from fast_video_agent.base.http import HttpInterface
-from fast_video_agent.base.reply import ReplyModule
+from src.base.app import ChatApplication
+from src.base.http import HttpInterface
+from src.base.reply import ReplyModule
 
 
 class Application(ChatApplication):
@@ -71,7 +71,7 @@ uv run python examples/lifecycle.py
 除了 `set_store_class`，上下文 hooks 均可接收 `request_id`、`original_chat_stage`、`current_chat_stage`、`store`、`inference_inputs`、`think_results`、`query_results`、`reply_results` 和 `evaluate_results`。
 
 ```python
-from fast_video_agent.base.store import Store
+from src.base.store import Store
 
 
 class VideoStore(Store):
@@ -109,7 +109,7 @@ Think、Reply、Evaluate 继承 `PromptModule`。构造参数为 `model=None, pr
 `setup(model=...)` 为异步方法，应用自动调用。`think()`、`reply()`、`evaluate()` 是独立同步脚本的便捷入口；已有事件循环中请使用 `async_*`，同步入口会给出明确错误。模型超时和失败向调用方传播，取消同轮任一任务时框架清理其他任务，不用空字符串冒充成功。
 
 ```python
-from fast_video_agent.base.services.model_provider import OpenAICompatibleModel
+from src.base.services.model_provider import OpenAICompatibleModel
 
 model = OpenAICompatibleModel(
     base_url="https://your-model-service.example/v1",

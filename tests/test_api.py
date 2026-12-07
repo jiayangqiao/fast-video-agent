@@ -4,9 +4,9 @@ import json
 import httpx
 import pytest
 
-from fast_video_agent.application import create_app
-from fast_video_agent.config import Settings
-from fast_video_agent.controllers.events import event_stream
+from src.application import create_app
+from src.config import Settings
+from src.controllers.events import event_stream
 
 
 @pytest.fixture

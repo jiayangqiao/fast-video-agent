@@ -52,7 +52,7 @@ applicable_agents: [Orchestrator]
 
 ## 内部逻辑（调用方无需自行处理）
 
-- 工具会从 `src/fast_video_agent/data/sticker_templates.json` 中**随机**选择一个模版。
+- 工具会从 `src/data/sticker_templates.json` 中**随机**选择一个模版。
 - `title` 与 `contents` 会按顶序用换行拼成**一整段文本**，然后填入模版里**所有** `item_type === 2` 的文字位（即每个文字位都是同一段完整内容）。
 - 因为是整段拼接，`contents` 的顺序就是最终排版的行顺序，请按阅读优先级从上到下组织。
 - 网关 namespace=`design_ai_v1`，serviceKey=`generate_resource`。
